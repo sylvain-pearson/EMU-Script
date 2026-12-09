@@ -10,11 +10,13 @@ import Foundation
 import SwiftUI
 import HighlightedTextEditor
 
-private let headingRegex = try! NSRegularExpression(pattern: "\\[[a-zA-Z0-9\\-_]+\\]", options: [])
+private let headingRegex = try! NSRegularExpression(pattern: "(?m)^\\s*\\[[a-zA-Z0-9\\-_]+\\]", options: [])
 private let numberRegex = try! NSRegularExpression(pattern: "(?<!\\w)[A-G0-9]+(?!\\w)", options: [])
+private let drumRegex = try! NSRegularExpression(pattern: "(?<!\\w)[BS1234bshocri][Sshocri]*(?!\\w)", options: [])
 private let commentRegex = try! NSRegularExpression(pattern: "//.+", options: [])
-private let textRegex = try! NSRegularExpression(pattern: "\\\"[^\\\"]+\\\"", options: [])
-private let linePrefixRegex = try! NSRegularExpression(pattern: "[a-zA-Z0-9\\-/_\\.]+:", options: [])
+private let textRegex = try! NSRegularExpression(pattern: "\\\"[^\\\"]*\\\"", options: [])
+private let linePrefixRegex = try! NSRegularExpression(pattern: "(?m)^\\s*[a-zA-Z0-9\\-/_\\.]+:", options: [])
+private let playlistRegex = try! NSRegularExpression(pattern: "(?<=playlist:).+", options: [])
 private let paramRegex = try! NSRegularExpression(pattern: "\\$[1-9]", options: [])
 
 private let keywordRegex = try! NSRegularExpression(
@@ -31,26 +33,32 @@ func acolor(_ c: Color) -> UIColor { return UIColor(c) }
 public extension Sequence where Iterator.Element == HighlightRule {
     static var emu: [HighlightRule] {
         [
-            HighlightRule(pattern: headingRegex,
-                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptHeader))
+            HighlightRule(pattern: numberRegex,
+                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptNumber))
+            ),
+            HighlightRule(pattern: drumRegex,
+                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptNumber))
             ),
             HighlightRule(pattern: keywordRegex,
                 formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptKeyword))
             ),
-            HighlightRule(pattern: numberRegex,
-                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptNumber))
+            HighlightRule(pattern: paramRegex,
+                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptParameter))
             ),
-            HighlightRule(pattern: textRegex,
-                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptText))
+            HighlightRule(pattern: headingRegex,
+                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptHeader))
             ),
             HighlightRule(pattern: linePrefixRegex,
                 formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptLinePrefix))
             ),
+            HighlightRule(pattern: playlistRegex,
+                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.primary))
+            ),
+            HighlightRule(pattern: textRegex,
+                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptText))
+            ),
             HighlightRule(pattern: commentRegex,
                 formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptComment))
-            ),
-            HighlightRule(pattern: paramRegex,
-                formattingRule: TextFormattingRule(key: .foregroundColor, value: acolor(Color.scriptParameter))
             ),
         ]
     }

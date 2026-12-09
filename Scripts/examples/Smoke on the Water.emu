@@ -8,8 +8,8 @@ playlist: count, intro, verse, chorus, verse, chorus, outro
 
 [instruments]
 piano: "piano", channel=1, octave=3, velocity=99, info="Arturia Piano - Hey Kids" 
-guitar: "MIDI Input", channel=4, octave=3, velocity=80, info="Electric Guitar + fuzz"
-guitar2: "MIDI Input", channel=4, octave=2, velocity=80, info="Electric Guitar + fuzz"
+guitar: "MIDI Input", channel=3, octave=3, velocity=80, info="Electric Guitar + fuzz"
+guitar2: "MIDI Input", channel=3, octave=2, velocity=80, info="Electric Guitar + fuzz"
 bass:  "bass", channel=11, octave=2, velocity=90, info="MODO Bass + pick playing style"
 drum: "drum", channel=12, velocity=120, info="MODO Drum - Studio Drum"
 
@@ -22,12 +22,12 @@ g2: 'AEA CGC DAD (. 'AEA) | (.) CGC (#D#A#D) DAD - | 'AEA CGC DAD- (CGC) | - 'AE
 x2: $1 $1
 x8: $1 $1 $1 $1 $1 $1 $1 $1
 b1: x8(A) | x8(A) | A A A A D' D' D' C'
-d1: h h  h h  h h  h h
-d2: h h  sh h  h h  sh h
-d3: bh h  bsh h  bh h  bsh h
-d4: bh h  sh h  bh h  sh h
-d5: bh h  sh h s s (4 4 3 3)
-d6: (bh h h h) (sh h h h) (s s s -) (s s s s)
+d1: (h h h h) (h h h h)
+d2: (h h sh h) (h h sh h)
+d3: (Bh h Bsh h) (Bh h Bsh h)
+d4: (Bh h sh h) (Bh h sh h)
+d5: (Bh h sh h) (s s (4 4 3 3))
+d6: (Bh h h h) (sh h h h) (s s s -) (s s s s)
   
 [count]
 drum: i i i i  
