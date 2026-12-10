@@ -40,7 +40,7 @@ public class TextLine {
             // the key is a path
             self.error = ScriptError()
         }
-        else if (self.key.wholeMatch(of: /[a-zA-Z][a-zA-Z0-9_\-]+/) != nil) {
+        else if (self.key.wholeMatch(of: /[a-zA-Z][a-zA-Z0-9_\-]*/) != nil) {
             // the key is a keyword
             self.error = ScriptError()
         }
@@ -241,7 +241,17 @@ public class ScriptParser {
             }
             else if (section != nil && line.contains(":")) {
                 key = String(line.split(separator: ":").first!).trimmingCharacters(in: .whitespaces)
-                let value = String((line.split(separator: ":").last!).split(separator: "//").first!).trimmingCharacters(in: .whitespaces)
+                
+                let index = line.firstIndex(of: ":")!
+                let valueIndex = line.index(after: index)
+                var value = String(line[valueIndex...])
+                
+                if (value.isEmpty == false) {
+                    // remove trailing comment
+                    value = String(value.split(separator: "//").first!)
+                }
+                value = value.trimmingCharacters(in: .whitespaces)
+                
                 let textLine = TextLine(key: key, value: value, lineNumber: lineNumber)
                 section!.append(textLine)
                 if (textLine.error.isErr()) {
