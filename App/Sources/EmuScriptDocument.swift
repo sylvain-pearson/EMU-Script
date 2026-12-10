@@ -95,6 +95,10 @@ final public class EmuScriptDocument: FileDocument  {
         self.composition = MusicalComposition()
         self.instruments = []
         self.playlist = []
+        self.sequences = [:]
+        self.midiNotes = [:]
+        self.ccNumbers = [:]
+        self.strumOrArps = [:]
         self.measuresCount = 0
         self.parser = ScriptParser()
         loadDocument()
@@ -938,8 +942,11 @@ final public class EmuScriptDocument: FileDocument  {
         
         for note in parser.tokeniseChord(notes) {
 
-            if let midiNote = midiNotes[note] {
-                step.add(midiNote: midiNote.value, text: midiNote.name, isDrum: isDrum)
+            if (midiNotes[note] != nil && (isDrum || note.count > 1 || note <= "A" || note >= "G")) {
+                // We do not allow override of notes A to G
+                if let midiNote = midiNotes[note] {
+                    step.add(midiNote: midiNote.value, text: midiNote.name, isDrum: isDrum)
+                }
             }
             else if let strumOrArp = strumOrArps[note] {
                 step.playing = strumOrArp
@@ -947,7 +954,12 @@ final public class EmuScriptDocument: FileDocument  {
             else if (isDrum) {
                 for c in note {
                     let note = String(c)
-                    step.add(drum: note)
+                    if let midiNote = midiNotes[note] {
+                        step.add(midiNote: midiNote.value, text: midiNote.name, isDrum: isDrum)
+                    }
+                    else {
+                        step.add(drum: note)
+                    }
                 }
             }
             else if (isText) {
