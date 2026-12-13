@@ -24,21 +24,21 @@ synth: cutoff=74, resonance=42
 all: modw=1
 
 [control]
-/synth/set-once: program=8.8, modw=95%, velocity=90
+/synth/set-once: bank=8, program=8, modw=95%, velocity=90
 /synth/set-once/4: modw=15%
 /drum/set-once/2: velocity=40
 /drum/set-once/2.75: velocity=100
 
-/synth/linear: program=8.14
+/synth/linear: bank=8, program=14
 /synth/linear: change(velocity, from=100, to=10)
 /synth/linear: change(cutoff, from=20%, to=50%)
 /drum/linear:  change(velocity, from=30, to=100)
 
-/synth/curved: program=8.14
+/synth/curved: bank=8, program=14
 /synth/curved: change(cutoff, from=0, to=100, curve=1)
 /synth/curved: change(resonance, from=120, to=20, curve=-1)
 
-/synth/span: program=8.14
+/synth/span: bank=8, program=14
 /synth/span/2: change(cutoff, from=40, to=75, span=2)
 /synth/span/4: change(cutoff, from=75, to=40, span=2)
 /drum/span/1.5: change(velocity, from=75, to=60, span=2.5)

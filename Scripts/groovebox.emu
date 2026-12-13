@@ -1,0 +1,32 @@
+[composition]
+title: "Groovebox"
+by: "Sylvain Pearson"
+time: 4/4
+BPM: 120
+transposition: +2
+playlist: intro
+
+[instruments]
+T1: "Elektron Model:Cycles", channel=1, velocity=90
+T2: "Elektron Model:Cycles", channel=2, velocity=90
+T3: "Elektron Model:Cycles", channel=3, velocity=90
+T6: "Elektron Model:Cycles", channel=5, velocity=50, octave=3
+
+[sounds] 
+B: midi(0)
+s: midi(1)
+h: midi(2)
+
+[CC]
+all: color=16, decay=80
+
+[control]
+/T1: program=B11
+/T1/intro: change(color, from=1, to=50)
+/T6/intro: change(decay, from=15, to=60)
+
+[intro]
+T1: B B B B | * | * | * | *
+T2: s . . . . . . s | ...
+T3: . h . h . h . (. h) | ... | . h . h . h (h h) (h h)
+T6: C - - E | F - F D | ... | C

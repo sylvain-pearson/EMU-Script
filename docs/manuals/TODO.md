@@ -1,26 +1,20 @@
 # EMU-Script
 
 ## TODO
-- [x] Zoom-in sheet music
-- [x] Staff with 1, 2 or 3 octaves of range
-- [x] Improved error display
-- [x] Per instrument CC definitions
-- [x] Insert the measure of another instrument (unison)
-- [x] Music sheet with a clear background, even in dark mode
-- [x] New syntax for sequence parameter
-- [x] Fixed broken links to manual
-- [x] Add version number to manuals
-- [x] Crash when playing: C- C (C D)
-- [x] Bug with triolets: [1 2 3] [3 4 5]
-- [x] Chord indications does not always appears in the sheet music view
-- [x] Documentation: replace "staffs" with "staves" and "music sheet" with "sheet music"
-- [x] Header of web site is cropped on an iphone
-- [x] Create release notes and a web page with examples
-- [x] Documentation update for release 1.2
+- [x] Add web site to Google
+- [ ] Remove YouTube channel or create new video?
+- [ ] Bug with a tie (-) a the beginning of a new line
+- [ ] Incorect note head for notes that continue on the next measure
+- [ ] Copy last two, three, or four measures (**, ***, ****)
+- [ ] Chord notes: 1st, 2nd, 3rd, 4th, 5th, 6th, 7th, 8th, 9th
+- [x] Allow the redefinition of drum notes
+- [x] Program change support for A-H bank ids and zero based program ids
+- [x] Syntax highlighting of notes vs section names and drum notes (B)
+- [x] Syntax highlight bug with empy string: ""
+- [x] Syntax highlight bug with string that contain a colon: "ddd: 123"
 
 ## Issues
 - [ ] Undo/redo not functional ipad
-- [ ] Incorect note head for notes that continue on the next measure
 
 ## Wishlist
 - [ ] Show line numbers in script editor
@@ -30,6 +24,7 @@
 - [ ] Change a CC or the velocity within a random range.
 - [ ] Legato and swing support
 - [ ] Per section setting of BPM
+- [ ] Audio Unit host (Auv3)
 - [ ] Add menu items for toolbar functions
 - [ ] Export to MIDI file (using MIDIKit SwiftMIDIFile)
 - [ ] Show the notes played on MIDI keyboard after playback

@@ -656,14 +656,15 @@ final public class EmuScriptDocument: FileDocument  {
                         else if (!doneOnce) {
                             // Set the CC once at the specified position
                             if (cc.key == "program") {
-                                let msg = cc.value.split(separator: ".")
-                                if (msg.count == 2) {
-                                    let bankId = toNumber(String(msg[0]), min: 1, max: 16384, name: "bank", line: line.lineNumber) ?? 0
-                                    let programId = toNumber(String(msg[1]), min: 1, max: 128, name: "program", line: line.lineNumber)  ?? 0
-                                    if (bankId > 0 && programId > 0) {
-                                        step.ccMessages.append(MidiControl(bank: UInt8(bankId-1), program: UInt8(programId-1)))
-                                    }
+                                let programId = parseProgramId(cc.value, lineNumber: line.lineNumber)
+                                var bankId : UInt8 = 0
+                                if (map.keys.contains("bank")) {
+                                    bankId = parseBankId(map["bank"]!, lineNumber: line.lineNumber)
                                 }
+                                step.ccMessages.append(MidiControl(bank: bankId, program: programId))
+                            }
+                            else if (cc.key == "bank") {
+                                // parsed whith program
                             }
                             else {
                                 let messageId = getCC(cc.key, instrumentName: instrumentName)
@@ -1053,6 +1054,57 @@ final public class EmuScriptDocument: FileDocument  {
         return result
     }
     
+    // -----------------------------------
+    // Parse a bank identifier
+    // -----------------------------------
+    func parseBankId(_ text: String, lineNumber: UInt16) -> UInt8 {
+        var bankId: UInt8 = 0
+
+        if (text.count == 1 && text.first! >= "A" && text.first! <= "H") {
+            // A-H bank identifier
+            bankId = UInt8(text.first!.asciiValue! - Character("A").asciiValue!)
+        }
+        else if (text.count > 0 && text.first! == "0") {
+            // Zero based bank identifier
+            let n = toNumber(text, min: 0, max: 255, name: "bank", line: lineNumber) ?? 0
+            bankId = UInt8(n)
+        }
+        else {
+            // One based bank identifier
+            let n = toNumber(text, min: 1, max: 256, name: "bank", line: lineNumber) ?? 1
+            bankId = UInt8(n - 1)
+        }
+
+        return bankId
+    }
+    
+    // -----------------------------------
+    // Parse a program identifier
+    // -----------------------------------
+    func parseProgramId(_ text: String, lineNumber: UInt16) -> UInt8 {
+        var programId : UInt8 = 0
+
+        if (text.count > 1 && text.first! >= "A" && text.first! <= "F") {
+            // Elektron program identifier: from A1 to F16
+            var id = text
+            let group = UInt8(id.removeFirst().asciiValue! - Character("A").asciiValue!)
+            let n = toNumber(id, min: 1, max: 16, name: "program", line: lineNumber) ?? 1
+            programId = (group * 16) + UInt8(n - 1)
+        }
+        else if (text.count > 0 && text.first! == "0") {
+            // Zero based program identifier
+            let n = toNumber(text, min: 0, max: 127, name: "program", line: lineNumber) ?? 0
+            programId = UInt8(n)
+        }
+        else  {
+            // One based program identifier
+            let n = toNumber(text, min: 1, max: 128, name: "program", line: lineNumber) ?? 1
+            programId = UInt8(n - 1)
+        }
+
+        return programId
+    }
+
     // ------------------------------
     // Convert a string to a number
     // ------------------------------
