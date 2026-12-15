@@ -307,7 +307,7 @@ There are 4 attributes that can be specified:
 Here is an example:
 ```
 [control]
-/synth: program=8.2
+/synth: bank=8, program=2
 /synth/intro/2: modw=25%, reverb=40%
 /synth/intro/2.5: velocity=90
 ```
