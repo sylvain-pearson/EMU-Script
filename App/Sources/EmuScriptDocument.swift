@@ -819,9 +819,10 @@ final public class EmuScriptDocument: FileDocument  {
                             lastStep.length += defaultStepLength
                             measureStepsLength += defaultStepLength
                         }
-                        else if (measures.count > 0) {
-                            // Une note qui dure plus d'une mesure
-                            let lastStep = measures.last!.steps.last!
+                        else if (measures.count > 0 || musicalSection.measures[instrumentName] != nil) {
+                            // A sustained note from the previous measure
+                            let lastStep = (measures.count > 0) ? measures.last!.steps.last! :
+                                            musicalSection.measures[instrumentName]!.last!.steps.last!
                             lastStep.sustain = true
                             
                             let step = lastStep.clone()
@@ -868,7 +869,6 @@ final public class EmuScriptDocument: FileDocument  {
                 {
                     measures.append(measure)
                 }
-                
             }
       
             measureNumbers[line.key] = measureNumber

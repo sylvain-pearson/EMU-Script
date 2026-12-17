@@ -3,7 +3,7 @@
 ## TODO
 - [x] Add web site to Google
 - [ ] Remove YouTube channel or create new video?
-- [ ] Bug with a tie (-) a the beginning of a new line
+- [x] Bug with a tie (-) a the beginning of a new line
 - [ ] Incorect note head for notes that continue on the next measure
 - [ ] Copy last two, three, or four measures (**, ***, ****)
 - [ ] Chord notes: 1st, 2nd, 3rd, 4th, 5th, 6th, 7th, 8th, 9th
