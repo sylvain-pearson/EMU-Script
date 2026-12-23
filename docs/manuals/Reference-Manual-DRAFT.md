@@ -299,7 +299,7 @@ Where:
 - **measure**: is a measure number, or a decimal number indicating a specific position within the section. If no measure number is provided, then the change will be applied at the first measure of the section.
 
 There are 4 attributes that can be specified:
-- **program**: a program identifier. When specified, a MIDI program change message is sent to the instrument. The program identifier can be a number between 1 and 128, a zero-based number (0, 01, ... 0127), or it can be alphanumeric (A1 to F16).
+- **program**: a program identifier. When specified, a MIDI program change message is sent to the instrument. The program identifier can be a number between 1 and 128, a zero-based number (0, 01, ... 0999), or it can be alphanumeric (A1 to F16).
 - **bank**: the program's bank identifier. It can be a number between 1 and 128, a letter between A and H, or a zero-based number (0, 01, ... 0127).
 - **velocity**: the note's velocity, a number between 0 and 127 or a percentage between 0% and 100%.
 - **CC**: a CC keyword, as defined in the CC section. The CC value must be a number between 0 and 127 or a percentage between 0% and 100%.

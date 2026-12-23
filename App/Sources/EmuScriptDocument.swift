@@ -656,12 +656,13 @@ final public class EmuScriptDocument: FileDocument  {
                         else if (!doneOnce) {
                             // Set the CC once at the specified position
                             if (cc.key == "program") {
-                                let programId = parseProgramId(cc.value, lineNumber: line.lineNumber)
-                                var bankId : UInt8 = 0
+                                var programId = parseProgramId(cc.value, lineNumber: line.lineNumber)
+                                var bankId = UInt8(programId / 128)
+                                programId = programId - (UInt16(bankId) * 128)
                                 if (map.keys.contains("bank")) {
-                                    bankId = parseBankId(map["bank"]!, lineNumber: line.lineNumber)
+                                    bankId += parseBankId(map["bank"]!, lineNumber: line.lineNumber)
                                 }
-                                step.ccMessages.append(MidiControl(bank: bankId, program: programId))
+                                step.ccMessages.append(MidiControl(bank: bankId, program: UInt8(programId)))
                             }
                             else if (cc.key == "bank") {
                                 // parsed whith program
@@ -1081,25 +1082,25 @@ final public class EmuScriptDocument: FileDocument  {
     // -----------------------------------
     // Parse a program identifier
     // -----------------------------------
-    func parseProgramId(_ text: String, lineNumber: UInt16) -> UInt8 {
-        var programId : UInt8 = 0
+    func parseProgramId(_ text: String, lineNumber: UInt16) -> UInt16 {
+        var programId : UInt16 = 0
 
         if (text.count > 1 && text.first! >= "A" && text.first! <= "F") {
             // Elektron program identifier: from A1 to F16
             var id = text
-            let group = UInt8(id.removeFirst().asciiValue! - Character("A").asciiValue!)
+            let group = UInt16(id.removeFirst().asciiValue! - Character("A").asciiValue!)
             let n = toNumber(id, min: 1, max: 16, name: "program", line: lineNumber) ?? 1
-            programId = (group * 16) + UInt8(n - 1)
+            programId = (group * 16) + UInt16(n - 1)
         }
         else if (text.count > 0 && text.first! == "0") {
             // Zero based program identifier
-            let n = toNumber(text, min: 0, max: 127, name: "program", line: lineNumber) ?? 0
-            programId = UInt8(n)
+            let n = toNumber(text, min: 0, max: 999, name: "program", line: lineNumber) ?? 0
+            programId = UInt16(n)
         }
         else  {
             // One based program identifier
             let n = toNumber(text, min: 1, max: 128, name: "program", line: lineNumber) ?? 1
-            programId = UInt8(n - 1)
+            programId = UInt16(n - 1)
         }
 
         return programId
